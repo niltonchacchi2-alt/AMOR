@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un detalle para ti ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle, #49243c, #160d1b);
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.contenido {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  pointer-events: none;
+}
+
+h1 {
+  color: #ffc3d9;
+  font-size: clamp(28px, 6vw, 45px);
+  margin-bottom: 15px;
+}
+
+.subtitulo {
+  color: #f4cddd;
+  font-size: 17px;
+}
+
+#mensaje {
+  margin-top: 35px;
+  max-width: 500px;
+  min-height: 75px;
+  font-size: 23px;
+  color: #ffd1e2;
+  line-height: 1.6;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+#mensaje.visible {
+  opacity: 1;
+}
+
+.corazon {
+  position: fixed;
+  top: -60px;
+  z-index: 1;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  animation: caer linear forwards;
+  filter: drop-shadow(0 0 8px #ff75ad);
+}
+
+@keyframes caer {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.explotar {
+  animation: explotar 0.5s forwards !important;
+}
+
+@keyframes explotar {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.pie {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  color: #dba8bf;
+  font-size: 13px;
+  z-index: 3;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenido">
+  <h1>Un detalle para ti ❤️</h1>
+
+  <p class="subtitulo">
+    Hay pequeños detalles que guardan grandes sentimientos...
+  </p>
+
+  <div id="mensaje"></div>
+</div>
+
+<div class="pie">
+  Hecho con mucho cariño 💗
+</div>
+
+<script>
+
+const mensajes = [
+  "Eres mi casualidad más bonita. ❤️",
+  "Si pudiera elegir, te elegiría mil veces. 💗",
+  "Tú haces mis días más especiales. 🌹",
+  "Mi pensamiento favorito siempre eres tú. 💕",
+  "No necesito un día especial para recordarte cuánto te quiero. ❤️",
+  "Eres esa sonrisa que aparece en mi mente sin avisar. 💖",
+  "Qué bonito es coincidir contigo. 💘",
+  "Entre millones de personas, mi corazón te reconoce. 💞",
+  "Ojalá pudiera abrazarte en este momento. 🥰",
+  "Siempre habrá un motivo para quererte. ❤️"
+];
+
+const corazones = ["❤️", "💗", "💖", "💕", "💘", "💝"];
+
+let lluviaActiva = true;
+let temporizadorMensaje;
+let ultimoMensaje = -1;
+
+function crearCorazon() {
+
+  if (!lluviaActiva) return;
+
+  const corazon = document.createElement("div");
+
+  corazon.className = "corazon";
+  corazon.innerHTML =
+    corazones[Math.floor(Math.random() * corazones.length)];
+
+  corazon.style.left = Math.random() * 95 + "vw";
+  corazon.style.fontSize = (20 + Math.random() * 25) + "px";
+
+  const duracion = 4 + Math.random() * 4;
+  corazon.style.animationDuration = duracion + "s";
+
+  corazon.addEventListener("click", function() {
+    if (!lluviaActiva) return;
+
+    mostrarMensaje();
+    corazon.classList.add("explotar");
+    corazon.style.pointerEvents = "none";
+  });
+
+  document.body.appendChild(corazon);
+
+  setTimeout(() => {
+    corazon.remove();
+  }, duracion * 1000 + 200);
+}
+
+function mostrarMensaje() {
+
+  lluviaActiva = false;
+
+  const mensaje = document.getElementById("mensaje");
+
+  let nuevoMensaje;
+
+  do {
+    nuevoMensaje = Math.floor(Math.random() * mensajes.length);
+  } while (nuevoMensaje === ultimoMensaje);
+
+  ultimoMensaje = nuevoMensaje;
+
+  mensaje.textContent = mensajes[nuevoMensaje];
+  mensaje.classList.add("visible");
+
+  clearTimeout(temporizadorMensaje);
+
+  temporizadorMensaje = setTimeout(() => {
+
+    mensaje.classList.remove("visible");
+
+    setTimeout(() => {
+      mensaje.textContent = "";
+      lluviaActiva = true;
+    }, 600);
+
+  }, 3500);
+}
+
+// Lluvia continua
+setInterval(() => {
+  if (lluviaActiva) crearCorazon();
+}, 350);
+
+</script>
+
+</body>
+</html>
